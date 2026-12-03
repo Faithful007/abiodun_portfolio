@@ -47,7 +47,7 @@
       display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
     }
     .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); }
-    .topbar nav a { color: var(--muted); margin-left: 14px; font-weight: 500; font-size: 0.9rem; }
+    .topbar nav a { color: var(--muted); margin-left: 9px; font-weight: 500; font-size: 0.8rem; }
     .topbar nav a:hover { color: var(--text); text-decoration: none; }
 
     /* ---------- Hero ---------- */
@@ -332,6 +332,7 @@
       <nav>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#independent">Independent Study</a>
         <a href="#skills">Skills</a>
         <a href="#academic">Academic</a>
         <a href="#teaching">Teaching</a>
@@ -470,7 +471,7 @@
 
     <section id="projects">
       <h2>Projects</h2>
-      <p class="section-intro">Selected work from industry and open-source AI engineering.</p>
+      <p class="section-intro">Selected work from industry.</p>
 
       <h3 class="subhead" id="professional">Professional</h3>
       <p class="section-intro">Production systems delivered in industry: safety-critical simulation tools and applied AI platforms.</p>
@@ -562,6 +563,141 @@
         </div>
 
       </div>
+      <p style="margin-top:18px;"><a href="https://github.com/Faithful007" target="_blank" rel="noopener">Explore my repositories →</a></p>
+    </section>
+
+    <section id="independent">
+      <h2>Independent Study</h2>
+      <p class="section-intro">
+        Work I have taken on outside my employment, on my own initiative and with open-source tools:
+        a study in stochastic optimisation for freight networks, and a public build of the agentic
+        AI patterns I use in production.
+      </p>
+
+      <h3 class="subhead" id="stram">Stochastic Optimisation <small>Reproducing and extending a published freight network model</small></h3>
+      <article class="feature">
+        <span class="badge build">Independent study · 2026</span>
+        <h3>STraM on an Open-Source Solver</h3>
+        <p class="sub">Python · Pyomo · HiGHS · scikit-learn · two-stage stochastic mixed-integer programming</p>
+
+        <div class="feature-top">
+          <div>
+            <p>
+              STraM is NTNU's two-stage stochastic freight network design model for Norway
+              (Bakker et al., 2025), published with the commercial solver Gurobi. I ported it to the
+              open-source solver HiGHS and solved every model in the paper's base case to optimality,
+              including a nine-scenario stochastic programme with 4.48 million constraints.
+            </p>
+            <p>
+              I documented the installation, the code modifications and the results, and analysed how
+              sensitive the objective is to the solver's feasibility tolerance, using an independent
+              lower bound. I then used the working model for three feasibility tests: solving more
+              scenarios than fit in memory as one model, planning for infrastructure disruptions, and
+              embedding a machine-learning surrogate of the second-stage cost in the optimisation.
+            </p>
+          </div>
+
+          <figure class="flow">
+            <svg viewBox="0 0 520 340" role="img" aria-label="Workflow: set up the environment, replace the solver, run the published models, compare with published results, then three tests side by side (scale, disruptions, surrogate), then report findings.">
+              <defs>
+                <marker id="ah2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path class="head" d="M0 0 8 4 0 8z"/>
+                </marker>
+              </defs>
+              <!-- main path -->
+              <path class="edge" marker-end="url(#ah2)" d="M260 40V56"/>
+              <path class="edge" marker-end="url(#ah2)" d="M260 88V104"/>
+              <path class="edge" marker-end="url(#ah2)" d="M260 136V152"/>
+              <!-- fan out to the three tests -->
+              <path class="edge" marker-end="url(#ah2)" d="M260 184V220"/>
+              <path class="edge" marker-end="url(#ah2)" d="M260 202H95V220"/>
+              <path class="edge" marker-end="url(#ah2)" d="M260 202H425V220"/>
+              <!-- merge into the report -->
+              <path class="edge" d="M95 262V280H260"/>
+              <path class="edge" d="M425 262V280H260"/>
+              <path class="edge" marker-end="url(#ah2)" d="M260 262V298"/>
+
+              <rect class="node" x="150" y="10" width="220" height="30" rx="6"/><text class="lbl" x="260" y="29">set up environment</text>
+              <rect class="node" x="150" y="58" width="220" height="30" rx="6"/><text class="lbl" x="260" y="77">replace solver</text>
+              <rect class="node" x="150" y="106" width="220" height="30" rx="6"/><text class="lbl" x="260" y="125">run published models</text>
+              <rect class="node" x="150" y="154" width="220" height="30" rx="6"/><text class="lbl" x="260" y="173">compare with published results</text>
+
+              <rect class="node" x="20" y="222" width="150" height="40" rx="6"/>
+              <text class="lbl" x="95" y="239">test A: scale</text><text class="note" x="95" y="253">25 scenarios, bounds</text>
+              <rect class="node" x="185" y="222" width="150" height="40" rx="6"/>
+              <text class="lbl" x="260" y="239">test B: disruptions</text><text class="note" x="260" y="253">six disruption scenarios</text>
+              <rect class="node" x="350" y="222" width="150" height="40" rx="6"/>
+              <text class="lbl" x="425" y="239">test C: surrogate</text><text class="note" x="425" y="253">network embedded in model</text>
+
+              <rect class="node" x="150" y="300" width="220" height="30" rx="6"/><text class="lbl" x="260" y="319">report findings</text>
+
+              <text class="note" x="445" y="29">Python 3.10, Pyomo</text>
+              <text class="note" x="445" y="77">Gurobi to HiGHS</text>
+              <text class="note" x="445" y="125">deterministic to stochastic</text>
+              <text class="note" x="445" y="173">logs, demand served</text>
+            </svg>
+            <figcaption>
+              The first four steps reproduce the published model on an open-source solver; the three
+              tests extend it. Each test was run on two machines to confirm the results.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>4.48M</b><span>constraints in the nine-scenario stochastic programme</span></div>
+          <div class="stat"><b>25</b><span>scenarios bounded by solving each scenario separately</span></div>
+          <div class="stat"><b>0.014%</b><span>gap between the lower and upper bounds at 25 scenarios</span></div>
+          <div class="stat"><b>6</b><span>disruption scenarios, each with a feasible response</span></div>
+          <div class="stat"><b>4</b><span>activation functions compared in the embedded surrogate</span></div>
+        </div>
+
+        <div class="caps">
+          <div class="cap">
+            <h4>Reproduction on open tools</h4>
+            <p>Replaced the solver interface, updated the code for current NumPy, and ran the first-period, deterministic, expected-value and stochastic models with no commercial licence.</p>
+          </div>
+          <div class="cap">
+            <h4>Solution checking</h4>
+            <p>Controlled the feasibility tolerance, checked the share of transport demand served in every solution, and bounded the stochastic optimum from below with single-scenario solves.</p>
+          </div>
+          <div class="cap">
+            <h4>Scale by scenario</h4>
+            <p>Bounded a 25-scenario problem by solving each scenario on its own and evaluating one plan in all of them, using under 3 GB of memory per worker on a workstation.</p>
+          </div>
+          <div class="cap">
+            <h4>Disruption scenarios</h4>
+            <p>Added an availability factor on rail and terminal capacity, solved a two-stage model over disruption scenarios, and measured the value of planning for them.</p>
+          </div>
+          <div class="cap">
+            <h4>Surrogate embedding</h4>
+            <p>Trained a small neural network on plan costs, wrote it into the model as mixed-integer constraints, and solved it with HiGHS; compared ReLU, leaky ReLU, hard tanh and a convex maxout form.</p>
+          </div>
+          <div class="cap">
+            <h4>Reproducible write-up</h4>
+            <p>A pinned requirements file, the commands for every run, the outputs and the limits of each result are documented so that the work can be repeated.</p>
+          </div>
+        </div>
+
+        <p class="status-note">
+          <strong>Status.</strong> This is independent work and has not been peer reviewed. The reproduction
+          and the scale and disruption tests are complete. The surrogate can be embedded and solved, but
+          its plans do not yet match the best plans in its own training data; closing that gap is the
+          open research question.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Stochastic programming</span><span class="tag">Mixed-integer optimisation</span>
+          <span class="tag">Freight network design</span><span class="tag">Scenario decomposition</span>
+          <span class="tag">Resilience</span><span class="tag">ML surrogates</span><span class="tag">Reproducibility</span>
+        </div>
+
+        <div class="feature-links">
+          <a class="btn" href="https://github.com/ntnuiotenergy/STraM" target="_blank" rel="noopener">Original STraM model (NTNU) ↗</a>
+          <!-- Upload the report to the repo as assets/doc/STraM_HiGHS_Report.pdf, then uncomment the line -->
+          <!-- <a class="btn primary" href="assets/doc/STraM_HiGHS_Report.pdf" target="_blank" rel="noopener">Study report (PDF)</a> -->
+        </div>
+      </article>
+
       <h3 class="subhead" id="agentops">Open-Source AI Engineering <small>A public, reproducible build of the agentic patterns I use in production work</small></h3>
       <article class="feature">
         <span class="badge build">Open-source build · in progress</span>
@@ -687,8 +823,6 @@
           <!-- <a class="btn" href="https://github.com/Faithful007/agentops-intelligence" target="_blank" rel="noopener">Source code on GitHub</a> -->
         </div>
       </article>
-
-      <p style="margin-top:18px;"><a href="https://github.com/Faithful007" target="_blank" rel="noopener">Explore my repositories →</a></p>
     </section>
 
     <section id="skills">
@@ -696,7 +830,7 @@
       <div class="skills">
         <div class="skill">
           <h3>Modelling &amp; Simulation</h3>
-          <p>Simulation modelling (train dynamics, traffic flow, evacuation) · Monte Carlo methods · quantitative risk assessment · statistics &amp; regression</p>
+          <p>Simulation modelling (train dynamics, traffic flow, evacuation) · Monte Carlo methods · quantitative risk assessment · statistics &amp; regression · mixed-integer and two-stage stochastic programming (Pyomo, HiGHS)</p>
         </div>
         <div class="skill">
           <h3>Languages</h3>
