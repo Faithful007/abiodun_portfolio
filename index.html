@@ -595,9 +595,9 @@
               The first version had nine stated limitations. I redesigned it to address them: four
               rolling test years instead of one, five training runs per network, rolling calibration
               of the intervals, two corrections to the data, an explicit publication delay, wind as
-              a third target, and storage scheduled against true residual load with prices and an
-              intraday revision. The grid operators' own published forecasts are the benchmark
-              throughout.
+              a third target, storage scheduled against true residual load with prices and an
+              intraday revision, and an optional weather input. The grid operators' own published
+              forecasts are the benchmark throughout.
             </p>
           </div>
 
@@ -657,7 +657,7 @@
           <div class="stat"><b>80</b><span>networks trained: five runs of each model for each test year</span></div>
           <div class="stat"><b>1.57 GW</b><span>load error, against 2.00 GW for the grid operators' forecast</span></div>
           <div class="stat"><b>0</b><span>physically impossible solar forecasts from the constrained network</span></div>
-          <div class="stat"><b>90%</b><span>interval coverage for load and wind after rolling calibration</span></div>
+          <div class="stat"><b>&minus;53%</b><span>solar error with weather forecasts as input (wind: &minus;49%), on the two latest test years</span></div>
         </div>
 
         <div class="caps">
@@ -674,26 +674,28 @@
             <p>The output layer produces shares of a ceiling computed from sun position and estimated capacity. It was more accurate than the unconstrained network in all five training runs; the plain network's lower bound was negative in 51% of hours.</p>
           </div>
           <div class="cap">
-            <h4>Evaluation over years and runs</h4>
-            <p>The load network beat the operators' forecast in each of the four test years, by 0.43 GW overall (95% interval 0.37 to 0.50 GW, from resampling whole days).</p>
+            <h4>Evaluation and calibrated uncertainty</h4>
+            <p>The load network beat the operators' forecast in each of the four test years, by 0.43 GW overall (95% interval 0.37 to 0.50 GW). Conformal calibration on the latest 90 known days brought 90% intervals to 87&ndash;90% coverage, against 80&ndash;89% with a single calibration year.</p>
           </div>
           <div class="cap">
-            <h4>Calibrated uncertainty</h4>
-            <p>Conformal calibration on the latest 90 known days brought 90% intervals to 87&ndash;90% coverage across models, against 80&ndash;89% with a single calibration year.</p>
+            <h4>Weather forecasts as input</h4>
+            <p>Archived forecasts of irradiance, cloud cover, wind speed and temperature at nine points cut the solar error from 1.98 to 0.94 GW (operators: 0.67 GW) and the wind error from 7.59 to 3.89 GW (operators: 1.41 GW). The physics constraint then removes 23% of the solar error instead of 3%.</p>
           </div>
           <div class="cap">
             <h4>From forecast to decision</h4>
-            <p>A linear programme schedules a 5 GW / 20 GWh storage fleet against residual load. Planning on two scenarios cut the daily peak by 0.24 GW more than planning on one; a merit-order price forecast earned 90% of perfect-foresight arbitrage revenue.</p>
+            <p>A linear programme schedules a 5 GW / 20 GWh storage fleet against residual load. Without weather input, planning on two scenarios cut the daily peak by 0.24 GW more than planning on one, and a merit-order price forecast earned 90% of perfect-foresight arbitrage revenue; with weather input, 0.38 GW and 92%.</p>
           </div>
         </div>
 
         <p class="status-note">
-          <strong>Status.</strong> This is independent work and has not been peer reviewed. Without a
-          weather forecast, the solar and wind models stay far behind the operators (1.78 against
-          0.59 GW for solar, 7.54 against 1.39 GW for wind), and storage guided by these forecasts
-          reaches about half of the peak reduction of perfect foresight, against about three quarters
-          with the operators' forecasts. An optional weather input is built into the pipeline but has
-          not yet been run on real weather data; that is the next step.
+          <strong>Status.</strong> This is independent work and has not been peer reviewed. The
+          results with weather input cover two test years only, because the weather archive starts
+          in 2022, and the archived forecasts are a few hours old rather than true day-ahead
+          forecasts, which favours the models. Even so, the wind forecast remains 2.8 times less
+          accurate than the operators' and is 2.5 GW too low on average, and storage guided by
+          these forecasts reaches 65% of the peak reduction of perfect foresight, against 73% with
+          the operators' forecasts. Better spatial coverage of wind and true day-ahead weather
+          forecasts are the next steps.
         </p>
 
         <div class="tags">
@@ -705,6 +707,7 @@
         <div class="feature-links">
           <a class="btn primary" href="assets/doc/SMARD_Forecasting_Report.pdf" target="_blank" rel="noopener">Project report (PDF)</a>
           <a class="btn" href="https://www.smard.de" target="_blank" rel="noopener">Data source: SMARD.de ↗</a>
+           <a class="btn" href="https://github.com/Faithful007/Mini_Smard_Project_V2" target="_blank" rel="noopener">Project repo ↗</a>
         </div>
       </article>
 
