@@ -570,9 +570,144 @@
       <h2>Independent Study</h2>
       <p class="section-intro">
         Work I have taken on outside my employment, on my own initiative and with open-source tools:
-        a study in stochastic optimisation for freight networks, and a public build of the agentic
-        AI patterns I use in production.
+        a study in stochastic optimisation for freight networks, a public build of the agentic
+        AI patterns I use in production, and a forecasting study of the German power system on
+        public data.
       </p>
+
+      <h3 class="subhead" id="smard">Energy Forecasting <small>Physics-informed, probabilistic day-ahead forecasts for the German power system</small></h3>
+      <article class="feature">
+        <span class="badge build">Independent study · 2026</span>
+        <h3>Day-Ahead Forecasting of German Load, Solar and Wind</h3>
+        <p class="sub">Python · PyTorch · scikit-learn · SciPy (linear programming) · pandas · public SMARD data</p>
+
+        <div class="feature-top">
+          <div>
+            <p>
+              A reproducible pipeline that forecasts German grid load, solar and wind generation one
+              day ahead from eight years of hourly public data (SMARD, Bundesnetzagentur), and then
+              measures what those forecasts are worth for a storage decision. Every forecast comes
+              with a prediction interval, and the solar network is built so that it cannot output a
+              physically impossible value: never negative, never above a ceiling derived from sun
+              position and installed capacity, and exactly zero at night.
+            </p>
+            <p>
+              The first version had nine stated limitations. I redesigned it to address them: four
+              rolling test years instead of one, five training runs per network, rolling calibration
+              of the intervals, two corrections to the data, an explicit publication delay, wind as
+              a third target, and storage scheduled against true residual load with prices and an
+              intraday revision. The grid operators' own published forecasts are the benchmark
+              throughout.
+            </p>
+          </div>
+
+          <figure class="flow">
+            <svg viewBox="0 0 520 388" role="img" aria-label="Pipeline: collect hourly data, clean it, build physics and features, then train models for load, solar and wind side by side, then evaluate, calibrate intervals, and schedule storage.">
+              <defs>
+                <marker id="ah3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path class="head" d="M0 0 8 4 0 8z"/>
+                </marker>
+              </defs>
+              <!-- main path -->
+              <path class="edge" marker-end="url(#ah3)" d="M260 40V56"/>
+              <path class="edge" marker-end="url(#ah3)" d="M260 88V104"/>
+              <!-- fan out to the three targets -->
+              <path class="edge" marker-end="url(#ah3)" d="M260 136V172"/>
+              <path class="edge" marker-end="url(#ah3)" d="M260 154H95V172"/>
+              <path class="edge" marker-end="url(#ah3)" d="M260 154H425V172"/>
+              <!-- merge into evaluation -->
+              <path class="edge" d="M95 214V232H260"/>
+              <path class="edge" d="M425 214V232H260"/>
+              <path class="edge" marker-end="url(#ah3)" d="M260 214V250"/>
+              <path class="edge" marker-end="url(#ah3)" d="M260 282V298"/>
+              <path class="edge" marker-end="url(#ah3)" d="M260 330V346"/>
+
+              <rect class="node" x="150" y="10" width="220" height="30" rx="6"/><text class="lbl" x="260" y="29">collect hourly data</text>
+              <rect class="node" x="150" y="58" width="220" height="30" rx="6"/><text class="lbl" x="260" y="77">clean and correct</text>
+              <rect class="node" x="150" y="106" width="220" height="30" rx="6"/><text class="lbl" x="260" y="125">physics and features</text>
+
+              <rect class="node" x="20" y="174" width="150" height="40" rx="6"/>
+              <text class="lbl" x="95" y="191">forecast load</text><text class="note" x="95" y="205">ridge, boosting, GRU</text>
+              <rect class="node" x="185" y="174" width="150" height="40" rx="6"/>
+              <text class="lbl" x="260" y="191">forecast solar</text><text class="note" x="260" y="205">GRU bounded by physics</text>
+              <rect class="node" x="350" y="174" width="150" height="40" rx="6"/>
+              <text class="lbl" x="425" y="191">forecast wind</text><text class="note" x="425" y="205">boosting, GRU</text>
+
+              <rect class="node" x="150" y="252" width="220" height="30" rx="6"/><text class="lbl" x="260" y="271">evaluate against operators</text>
+              <rect class="node" x="150" y="300" width="220" height="30" rx="6"/><text class="lbl" x="260" y="319">calibrate intervals</text>
+              <rect class="node" x="150" y="348" width="220" height="30" rx="6"/><text class="lbl" x="260" y="367">schedule storage</text>
+
+              <text class="note" x="445" y="29">SMARD, 17 series</text>
+              <text class="note" x="445" y="77">night solar set to zero</text>
+              <text class="note" x="445" y="125">clear-sky ceiling</text>
+              <text class="note" x="445" y="271">4 test years, 5 runs</text>
+              <text class="note" x="445" y="319">rolling 90 days</text>
+              <text class="note" x="445" y="367">peak and price</text>
+            </svg>
+            <figcaption>
+              Each step reads the output of the one before, and one command runs them all. Models are
+              retrained for every test year on older data only, and every forecast uses only what
+              was published by 10:00 on the day before.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>1,460</b><span>test days in four rolling test years, December 2022 to December 2026</span></div>
+          <div class="stat"><b>80</b><span>networks trained: five runs of each model for each test year</span></div>
+          <div class="stat"><b>1.57 GW</b><span>load error, against 2.00 GW for the grid operators' forecast</span></div>
+          <div class="stat"><b>0</b><span>physically impossible solar forecasts from the constrained network</span></div>
+          <div class="stat"><b>90%</b><span>interval coverage for load and wind after rolling calibration</span></div>
+        </div>
+
+        <div class="caps">
+          <div class="cap">
+            <h4>Data collection and correction</h4>
+            <p>Collected 17 hourly series since 2019 with a logged, restartable download. Found and corrected two data problems: solar reported at night, and real negative residual load discarded as impossible.</p>
+          </div>
+          <div class="cap">
+            <h4>Strict forecasting setting</h4>
+            <p>Every input is something published by 10:00 on the day before, with a two-hour publication delay. Raising the assumed delay from zero to six hours increases the load error by 6% and the solar error by 13%.</p>
+          </div>
+          <div class="cap">
+            <h4>Physics-constrained network</h4>
+            <p>The output layer produces shares of a ceiling computed from sun position and estimated capacity. It was more accurate than the unconstrained network in all five training runs; the plain network's lower bound was negative in 51% of hours.</p>
+          </div>
+          <div class="cap">
+            <h4>Evaluation over years and runs</h4>
+            <p>The load network beat the operators' forecast in each of the four test years, by 0.43 GW overall (95% interval 0.37 to 0.50 GW, from resampling whole days).</p>
+          </div>
+          <div class="cap">
+            <h4>Calibrated uncertainty</h4>
+            <p>Conformal calibration on the latest 90 known days brought 90% intervals to 87&ndash;90% coverage across models, against 80&ndash;89% with a single calibration year.</p>
+          </div>
+          <div class="cap">
+            <h4>From forecast to decision</h4>
+            <p>A linear programme schedules a 5 GW / 20 GWh storage fleet against residual load. Planning on two scenarios cut the daily peak by 0.24 GW more than planning on one; a merit-order price forecast earned 90% of perfect-foresight arbitrage revenue.</p>
+          </div>
+        </div>
+
+        <p class="status-note">
+          <strong>Status.</strong> This is independent work and has not been peer reviewed. Without a
+          weather forecast, the solar and wind models stay far behind the operators (1.78 against
+          0.59 GW for solar, 7.54 against 1.39 GW for wind), and storage guided by these forecasts
+          reaches about half of the peak reduction of perfect foresight, against about three quarters
+          with the operators' forecasts. An optional weather input is built into the pipeline but has
+          not yet been run on real weather data; that is the next step.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Probabilistic forecasting</span><span class="tag">Physics-informed machine learning</span>
+          <span class="tag">Quantile regression</span><span class="tag">Conformal prediction</span>
+          <span class="tag">Time series</span><span class="tag">Energy storage optimisation</span><span class="tag">Reproducibility</span>
+        </div>
+
+        <div class="feature-links">
+          <a class="btn primary" href="assets/doc/SMARD_Forecasting_Report.pdf" target="_blank" rel="noopener">Project report (PDF)</a>
+          <a class="btn" href="https://www.smard.de" target="_blank" rel="noopener">Data source: SMARD.de ↗</a>
+        </div>
+      </article>
+
 
       <h3 class="subhead" id="stram">Stochastic Optimisation <small>Reproducing and extending a published freight network model</small></h3>
       <article class="feature">
@@ -823,7 +958,8 @@
           <!-- <a class="btn" href="https://github.com/Faithful007/agentops-intelligence" target="_blank" rel="noopener">Source code on GitHub</a> -->
         </div>
       </article>
-    </section>
+
+          </section>
 
     <section id="skills">
       <h2>Skills &amp; Certifications</h2>
