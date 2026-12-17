@@ -961,7 +961,47 @@
           <!-- <a class="btn" href="https://github.com/Faithful007/agentops-intelligence" target="_blank" rel="noopener">Source code on GitHub</a> -->
         </div>
       </article>
+              <h3 class="subhead" id="evoagentx">Agentic RAG <small>A local multi-agent prototype with evidence checks and human-approved changes</small></h3>
+      <article class="feature">
+        <span class="badge build">Independent study · 2026</span>
+        <h3>EvoAgent-X: A Local Multi-Agent RAG Prototype with Human-Gated Evolution</h3>
+        <p class="sub">Python · Ollama · Qwen3 · nomic-embed-text · FastAPI · LangGraph · SQLite · NetworkX</p>
 
+        <p>
+          A document question-answering system that runs entirely on a local machine with open-source
+          models. It ingests PDF documents with page-level provenance, retrieves the relevant evidence
+          for each question, and passes it through four agent roles: research, planning, reasoning and
+          verification. A deterministic evaluator, independent of the language model, checks every
+          answer for supporting evidence before it is returned.
+        </p>
+        <p>
+          The system can also propose changes to its own operating instruction, but nothing is promoted
+          without explicit human approval, and every version is saved for rollback.
+        </p>
+
+        <figure class="flow" style="margin-top:18px">
+          <img src="https://raw.githubusercontent.com/Faithful007/EvoAgent_X/main/framework/EvoAgent-X_workflow.gif"
+               alt="Animated workflow: a PDF is chunked, embedded and stored; a question is routed through research, planning, reasoning and verification; a new instruction passes static checks and human approval before becoming active."
+               loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px">
+          <figcaption>How a document, a question and an instruction move through the system.</figcaption>
+        </figure>
+
+        <p class="status-note">
+          <strong>Status.</strong> Research prototype. The evaluator checks that evidence is present, not
+          that the answer is correct, and instruction changes are proposed manually. A benchmark-based
+          evaluation gate and automatic diagnosis of failed runs are the next steps.
+        </p>
+
+        <div class="tags">
+          <span class="tag">Retrieval-augmented generation</span><span class="tag">Multi-agent orchestration</span>
+          <span class="tag">Provenance</span><span class="tag">Deterministic verification</span>
+          <span class="tag">Human-in-the-loop</span><span class="tag">Local LLMs</span>
+        </div>
+
+        <div class="feature-links">
+          <a class="btn primary" href="https://github.com/Faithful007/EvoAgent_X" target="_blank" rel="noopener">Source code on GitHub</a>
+        </div>
+      </article>
           </section>
 
     <section id="skills">
